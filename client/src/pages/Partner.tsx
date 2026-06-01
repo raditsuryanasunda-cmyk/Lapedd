@@ -3,111 +3,203 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Zap, BarChart3, ShieldCheck, ArrowRight, Smartphone, QrCode } from "lucide-react";
-import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Zap, BarChart3, ShieldCheck, ArrowRight, Smartphone, QrCode, TrendingUp, Users, DollarSign, Star, Check, Quote, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
+
+const partners = [
+  { name: "Jababeka", category: "Kawasan Industri", logo: "J" },
+  { name: "Lippo Cikarang", category: "Properti", logo: "L" },
+  { name: "Deltamas", category: "Kota Mandiri", logo: "D" },
+  { name: "Gor Patriot", category: "Fasilitas Publik", logo: "G" },
+  { name: "Vida Bekasi", category: "Properti", logo: "V" },
+  { name: "Cikarang Sport", category: "Venue", logo: "C" },
+];
+
+const testimonials = [
+  { name: "Andi Wijaya", role: "Owner, Gor Patriot", text: "Sejak bergabung dengan LaPed, okupansi lapangan kami naik 40%. Sistem booking otomatis sangat membantu operasional.", rating: 5 },
+  { name: "Dewi Kusuma", role: "Manager, Jababeka Hall", text: "Dashboard analytics membantu kami memahami pola booking. Sekarang kami bisa optimalkan harga di jam sibuk.", rating: 5 },
+  { name: "Rudi Hartono", role: "Owner, Cikarang Sport", text: "Pembayaran digital via QRIS sangat memudahkan. Dana masuk otomatis ke rekening. Sangat recommended!", rating: 4 },
+];
+
+const stats = [
+  { label: "Venue Partner", value: "48", icon: Zap, color: "bg-purple/10 text-purple" },
+  { label: "Booking/Bulan", value: "1,240", icon: BarChart3, color: "bg-orange/10 text-orange" },
+  { label: "Pengguna Aktif", value: "3,420", icon: Users, color: "bg-blue/10 text-blue" },
+  { label: "Pendapatan", value: "Rp 2.1M", icon: DollarSign, color: "bg-green-500/10 text-green-600" },
+];
 
 export default function Partner() {
-  const features = [
-    { id: "auto", title: "MANAJEMEN OTOMATIS", desc: "Sistem booking 24 jam tanpa perlu admin manual. No more double booking.", icon: Zap, color: "bg-blue-500/10 text-blue-500", details: "Fitur ini memungkinkan pelanggan melakukan booking langsung dari aplikasi LaPed. Jadwal akan terupdate secara real-time dan pemilik tidak perlu lagi mencatat manual di buku." },
-    { id: "analytics", title: "ANALITIK BISNIS", desc: "Pantau jam ramai dan pendapatan harian lewat dashboard interaktif.", icon: BarChart3, color: "bg-green-500/10 text-green-500", details: "Dapatkan laporan harian, mingguan, hingga bulanan mengenai performa GOR Anda. Lihat jam-jam sibuk untuk menyesuaikan strategi harga." },
-    { id: "payment", title: "PEMBAYARAN DIGITAL", desc: "Dana masuk otomatis ke rekening Anda via QRIS & VA. Aman terintegrasi.", icon: QrCode, color: "bg-primary/10 text-primary", details: "Dukung berbagai metode pembayaran mulai dari QRIS, E-Wallet (GoPay, DANA, OVO), hingga Virtual Account berbagai bank ternama." }
-  ];
-
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
-      <div className="bg-primary pb-32 pt-16">
-        <Navbar />
+    <div className="min-h-screen bg-white dark:bg-navy flex flex-col font-sans">
+      <Navbar />
+
+      {/* Hero Section */}
+      <div className="relative bg-gradient-to-br from-purple via-purple to-orange pt-32 pb-32 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/assets/logo-laped.png')] opacity-5 bg-center bg-cover"></div>
+        <div className="absolute top-10 right-10 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 left-10 w-64 h-64 bg-orange/20 rounded-full blur-3xl"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <Badge className="bg-white/20 text-white border-white/30 mb-6 font-bold text-xs">LaPed Business Solution</Badge>
+            <h1 className="text-4xl md:text-6xl font-heading font-bold text-white mb-6 tracking-tight">Jadilah Mitra LaPed</h1>
+            <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">Digitalisasikan venue olahragamu. Tingkatkan okupansi, kelola booking otomatis, dan maksimalkan pendapatan dengan platform terbesar di Cikarang & Bekasi.</p>
+            <div className="flex gap-4 justify-center">
+              <Button className="bg-white text-purple hover:bg-white/90 font-bold px-8 h-14 rounded-xl shadow-lg text-lg">Daftar Sekarang</Button>
+              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 font-bold px-8 h-14 rounded-xl text-lg">Pelajari Fitur</Button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="container mx-auto px-4 -mt-24 flex-grow pb-24">
-        <div className="max-w-4xl mx-auto text-center mb-20 text-white">
-          <Badge className="bg-secondary text-white border-none mb-6 px-6 py-1 text-[10px] font-black uppercase tracking-widest italic shadow-lg">LaPed Business Solution</Badge>
-          <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter mb-8 leading-[0.85]">
-            <span className="text-secondary">DOMINASI PASAR</span> <br />
-            <span className="text-secondary">OLAHRAGA LOKAL</span>
-          </h1>
-          <p className="text-lg text-white/70 mb-12 max-w-2xl mx-auto font-medium italic">
-            Sistem manajemen venue tercanggih untuk pemilik GOR di Cikarang & Bekasi.
-            Digitalisasi jadwal, tingkatkan okupansi, dan maksimalkan cuan.
-          </p>
-          <Button size="lg" className="h-16 px-12 text-xl font-black italic uppercase tracking-tighter bg-secondary hover:bg-secondary/90 shadow-2xl rounded-xl">DAFTAR MITRA SEKARANG</Button>
+      {/* Stats Section */}
+      <div className="container mx-auto px-4 -mt-16 relative z-10">
+        <div className="bg-white dark:bg-navy rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((stat, i) => (
+            <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="text-center">
+              <div className={`w-12 h-12 rounded-xl ${stat.color} flex items-center justify-center mx-auto mb-3`}>
+                <stat.icon className="w-5 h-5" />
+              </div>
+              <p className="text-3xl font-bold text-navy dark:text-white mb-1">{stat.value}</p>
+              <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 flex-grow py-20">
+        {/* Features Section */}
+        <div className="text-center mb-16">
+          <Badge className="bg-purple/10 text-purple border-purple/20 mb-4 font-bold">Fitur Unggulan</Badge>
+          <h2 className="text-3xl font-heading font-bold text-navy dark:text-white mb-4 tracking-tight">Mengapa Bergabung dengan LaPed?</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">Platform manajemen venue terlengkap dengan teknologi modern untuk mengoptimalkan bisnis olahragamu.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
-          {features.map((f, i) => (
-            <Dialog key={i}>
-              <DialogTrigger asChild>
-                <Card className="rounded-3xl border-none shadow-xl bg-white p-10 hover:shadow-2xl transition-all group cursor-pointer">
-                   <div className={`w-14 h-14 rounded-2xl ${f.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                      <f.icon className="w-8 h-8" />
-                   </div>
-                   <h3 className="text-xl font-black italic uppercase tracking-tighter mb-4 text-primary">{f.title}</h3>
-                   <p className="text-sm font-medium text-slate-500 leading-relaxed">{f.desc}</p>
-                   <div className="mt-6 flex items-center text-[10px] font-bold text-primary gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      PELAJARI LEBIH LANJUT <ArrowRight className="w-3 h-3" />
-                   </div>
-                </Card>
-              </DialogTrigger>
-              <DialogContent className="rounded-3xl p-8">
-                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter flex items-center gap-3 text-primary">
-                       <div className={`p-2 rounded-lg ${f.color}`}><f.icon className="w-6 h-6" /></div>
-                       {f.title}
-                    </DialogTitle>
-                 </DialogHeader>
-                 <div className="py-6 space-y-4">
-                    <p className="text-slate-600 font-medium leading-relaxed">{f.details}</p>
-                    <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                       <p className="text-xs font-bold text-primary uppercase mb-2">Benefit Utama:</p>
-                       <ul className="text-sm text-slate-500 space-y-1 font-medium">
-                          <li>• Setup Cepat & Mudah</li>
-                          <li>• Dukungan Teknis 24/7</li>
-                          <li>• Pelatihan Admin Venue</li>
-                       </ul>
-                    </div>
-                    <Button className="w-full h-12 rounded-xl font-bold bg-primary text-white">Ajukan Aktivasi Fitur</Button>
-                 </div>
-              </DialogContent>
-            </Dialog>
+          {[
+            { icon: Zap, title: "Manajemen Otomatis", desc: "Sistem booking 24 jam tanpa admin manual. Terhindar dari double booking. Notifikasi real-time ke pemilik.", color: "bg-purple/10 text-purple" },
+            { icon: BarChart3, title: "Analytics & Laporan", desc: "Dashboard interaktif dengan laporan harian, mingguan, dan bulanan. Analisis jam sibuk dan tren pendapatan.", color: "bg-orange/10 text-orange" },
+            { icon: QrCode, title: "Pembayaran Digital", desc: "Dukungan QRIS, E-Wallet (GoPay, DANA, OVO), dan Virtual Account. Dana masuk otomatis ke rekening.", color: "bg-blue/10 text-blue" },
+            { icon: ShieldCheck, title: "Keamanan Terjamin", desc: "Sistem rekonsiliasi otomatis, verifikasi booking, dan perlindungan data. Aman dan transparan.", color: "bg-green-500/10 text-green-600" },
+            { icon: Smartphone, title: "Kontrol dari HP", desc: "Kelola jadwal, harga, dan promo kapanpun dari aplikasi. Tidak perlu di venue 24/7.", color: "bg-yellow/10 text-yellow" },
+            { icon: TrendingUp, title: "Promosi Otomatis", desc: "Venue dipromosikan ke 50.000+ user aktif di platform. Meningkatkan visibilitas dan okupansi.", color: "bg-purple/10 text-purple" },
+          ].map((feature, i) => (
+            <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
+              <Card className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy h-full card-shadow hover:card-shadow-hover transition-all group">
+                <CardContent className="p-8">
+                  <div className={`w-14 h-14 rounded-xl ${feature.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                    <feature.icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy dark:text-white mb-3">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
 
-        <div className="bg-white rounded-[3rem] p-10 md:p-16 shadow-2xl border border-slate-100 overflow-hidden relative">
-           <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div>
-                 <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-8 text-primary">MANFAAT JADI MITRA LAPED</h2>
-                 <div className="space-y-6">
-                    {[
-                      { icon: Smartphone, title: "Kontrol dari HP", desc: "Update harga dan jadwal lapangan kapanpun dari aplikasi." },
-                      { icon: ShieldCheck, title: "Keamanan Dana", desc: "Sistem rekonsiliasi otomatis setiap hari ke rekening Anda." },
-                      { icon: Zap, title: "Promosi Otomatis", desc: "Venue Anda dipromosikan ke 50.000+ user aktif di LaPed." }
-                    ].map((item, i) => (
-                      <div key={i} className="flex gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors">
-                         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><item.icon className="w-5 h-5 text-primary" /></div>
-                         <div>
-                            <h4 className="font-bold text-slate-700 uppercase italic text-sm">{item.title}</h4>
-                            <p className="text-xs text-slate-400 font-medium">{item.desc}</p>
-                         </div>
-                      </div>
-                    ))}
-                 </div>
+        {/* Partner Logos */}
+        <div className="text-center mb-12">
+          <h2 className="text-2xl font-heading font-bold text-navy dark:text-white mb-8">Partner Kami</h2>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-6">
+            {partners.map((partner, i) => (
+              <div key={i} className="flex flex-col items-center gap-2 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy hover:border-purple/50 hover:shadow-lg transition-all cursor-pointer">
+                <div className="w-12 h-12 rounded-xl bg-purple/10 flex items-center justify-center text-purple font-bold text-xl">{partner.logo}</div>
+                <div className="text-center">
+                  <p className="text-xs font-bold text-navy dark:text-white">{partner.name}</p>
+                  <p className="text-[10px] text-muted-foreground">{partner.category}</p>
+                </div>
               </div>
-              <div className="bg-slate-900 rounded-3xl p-8 text-white">
-                 <div className="flex justify-between items-center mb-6">
-                    <p className="font-bold uppercase italic text-sm text-white">DASHBOARD OWNER</p>
-                    <Badge className="bg-green-500">LIVE</Badge>
-                 </div>
-                 <div className="space-y-4">
-                    <div className="h-4 bg-white/10 rounded w-1/3"></div>
-                    <div className="h-32 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center">
-                       <p className="text-4xl font-black italic text-secondary">+45%</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Testimonials */}
+        <div className="mb-24">
+          <div className="text-center mb-12">
+            <Badge className="bg-orange/10 text-orange border-orange/20 mb-4 font-bold">Testimonial</Badge>
+            <h2 className="text-3xl font-heading font-bold text-navy dark:text-white tracking-tight">Apa Kata Mitra Kami?</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <Card key={i} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy card-shadow">
+                <CardContent className="p-6">
+                  <Quote className="w-8 h-8 text-purple/20 mb-4" />
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">{t.text}</p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-bold text-sm text-navy dark:text-white">{t.name}</p>
+                      <p className="text-xs text-muted-foreground">{t.role}</p>
                     </div>
-                    <p className="text-[10px] text-center font-bold text-white uppercase">PENINGKATAN OKUPANSI BULAN INI</p>
-                 </div>
+                    <div className="flex">
+                      {[...Array(t.rating)].map((_, j) => (
+                        <Star key={j} className="w-4 h-4 text-yellow fill-yellow" />
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Registration CTA */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <Badge className="bg-purple/10 text-purple border-purple/20 mb-4 font-bold">Daftar Mitra</Badge>
+            <h2 className="text-3xl font-heading font-bold text-navy dark:text-white mb-4 tracking-tight">Mulai Perjalanan Bisnismu</h2>
+            <p className="text-muted-foreground mb-6">Isi form di bawah dan tim kami akan menghubungi dalam 1x24 jam untuk proses verifikasi venue.</p>
+            <div className="space-y-4">
+              {[
+                "Setup cepat dalam 3 hari",
+                "Dukungan teknis 24/7",
+                "Pelatihan admin venue gratis",
+                "Komisi transparan 5% per booking"
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-purple/10 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-purple" />
+                  </div>
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Card className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy card-shadow">
+            <CardContent className="p-8">
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-muted-foreground">Nama Pemilik</label>
+                    <Input placeholder="Nama lengkap" className="h-12 rounded-xl" />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-muted-foreground">No. WhatsApp</label>
+                    <Input placeholder="0812xxxx" className="h-12 rounded-xl" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground">Nama Venue</label>
+                  <Input placeholder="LaPed Arena Center" className="h-12 rounded-xl" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground">Alamat Venue</label>
+                  <Input placeholder="Jl. Gatot Subroto No. 45, Cikarang" className="h-12 rounded-xl" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground">Jenis Olahraga</label>
+                  <div className="flex gap-2 flex-wrap">
+                    {["Futsal", "Badminton", "Basket", "Tennis", "Voli"].map((s) => (
+                      <Badge key={s} variant="outline" className="rounded-full px-4 py-2 cursor-pointer hover:bg-purple hover:text-white hover:border-purple transition-colors">{s}</Badge>
+                    ))}
+                  </div>
+                </div>
+                <Button className="w-full h-14 rounded-xl bg-purple text-white font-bold text-lg shadow-lg shadow-purple/25 hover:bg-purple/90">
+                  Ajukan Pendaftaran <ChevronRight className="w-5 h-5 ml-2" />
+                </Button>
               </div>
-           </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
 

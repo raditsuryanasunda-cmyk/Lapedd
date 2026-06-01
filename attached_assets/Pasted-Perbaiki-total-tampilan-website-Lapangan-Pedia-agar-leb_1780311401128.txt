@@ -1,0 +1,214 @@
+Perbaiki total tampilan website “Lapangan Pedia” agar lebih modern, profesional, premium, dan lebih menarik secara visual.
+
+Gunakan logo baru yang sudah diberikan sebagai identitas utama website.
+
+========================
+PERBAIKAN WARNA WEBSITE
+========================
+
+Warna website saat ini masih terlihat:
+- belang-belang
+- tidak konsisten
+- terlalu ramai
+- kurang modern
+- komunitas & mitra masih jelek
+- kombinasi warna kurang menyatu
+
+Perbaiki seluruh warna website agar:
+- lebih clean
+- lebih elegan
+- lebih modern
+- lebih nyaman dilihat
+- lebih premium seperti startup modern
+
+JANGAN gunakan:
+- background belang-belang
+- warna terlalu mencolok
+- terlalu banyak gradient
+- warna tabrak-tabrakan
+
+Gunakan style:
+- clean gradient lembut
+- dominasi putih + ungu modern
+- kombinasi orange sebagai aksen
+- shadow soft
+- glassmorphism ringan
+- warna konsisten di semua halaman
+
+========================
+PALET WARNA BARU
+========================
+
+Primary:
+- Ungu: #6D28D9
+
+Secondary:
+- Orange: #F97316
+
+Support:
+- Kuning: #FBBF24
+- Biru: #2563EB
+
+Neutral:
+- Navy: #0F172A
+- Putih: #FFFFFF
+- Abu muda: #F8FAFC
+- Border: #E2E8F0
+
+========================
+PERBAIKAN HALAMAN KOMUNITAS
+========================
+
+Halaman komunitas saat ini masih kurang menarik.
+
+Perbaiki menjadi:
+- modern
+- lebih hidup
+- lebih interaktif
+- layout rapi
+- tidak kosong
+- lebih sporty
+
+Tambahkan:
+- card komunitas modern
+- foto komunitas
+- jumlah anggota
+- badge komunitas
+- tombol join
+- hover animation
+- efek shadow modern
+- banner komunitas menarik
+- statistik komunitas
+- aktivitas terbaru
+- desain seperti aplikasi sosial modern
+
+Gunakan:
+- background clean putih
+- card ungu lembut
+- aksen orange
+- icon modern
+- spacing rapi
+
+========================
+PERBAIKAN HALAMAN MITRA
+========================
+
+Halaman mitra masih terlihat polos dan jelek.
+
+Ubah menjadi:
+- lebih profesional
+- seperti halaman partnership startup
+- modern clean UI
+
+Tambahkan:
+- logo partner
+- card partner modern
+- keuntungan menjadi mitra
+- statistik kerja sama
+- form daftar mitra modern
+- section testimonial
+- banner partnership
+- animasi hover
+- icon modern
+
+Buat layout:
+- clean
+- simetris
+- responsive
+- tidak belang-belang
+- lebih premium
+
+========================
+FITUR ADMIN YANG JELAS
+========================
+
+Buat dashboard admin lebih lengkap, jelas, dan profesional.
+
+ADMIN DAPAT:
+1. Login admin
+2. Dashboard statistik
+3. Kelola user
+4. Kelola booking
+5. Kelola lapangan
+6. Kelola pembayaran
+7. Verifikasi pembayaran
+8. Kelola komunitas
+9. Kelola mitra
+10. Kelola banner homepage
+11. Kelola promo
+12. Kelola ulasan user
+13. Menghapus spam
+14. Mengirim notifikasi user
+15. Export laporan PDF/Excel
+16. Melihat pendapatan
+17. Melihat grafik booking
+18. Mengatur jadwal lapangan
+19. Menambah admin baru
+20. Backup database
+
+========================
+DASHBOARD ADMIN
+========================
+
+Buat dashboard admin:
+- modern
+- clean
+- sidebar elegan
+- dark sidebar
+- card statistik modern
+- chart pendapatan
+- chart booking
+- tabel modern
+- responsive
+- loading skeleton
+- search realtime
+- filter data
+- pagination
+
+Gunakan:
+- icon modern
+- animasi halus
+- card clean
+- shadow soft
+- spacing rapi
+- UI premium
+
+========================
+PERBAIKAN UI GLOBAL
+========================
+
+Perbaiki:
+- Navbar
+- Footer
+- Hero section
+- Semua button
+- Semua card
+- Semua form
+- Semua tabel
+- Semua modal
+- Semua input
+- Empty state
+- Loading state
+- Error state
+
+Gunakan:
+- rounded modern
+- hover effect
+- smooth transition
+- responsive mobile
+- typography rapi
+- layout konsisten
+
+========================
+PENTING
+========================
+
+- Jangan hapus fitur lama
+- Jangan ubah struktur utama project
+- Fokus mempercantik UI/UX
+- Fokus konsistensi warna
+- Jangan gunakan warna belang-belang
+- Buat tampilannya seperti website startup modern
+- Semua halaman harus konsisten dengan logo baru
+- Optimalkan performa website
+- Rapikan seluruh tampilan
