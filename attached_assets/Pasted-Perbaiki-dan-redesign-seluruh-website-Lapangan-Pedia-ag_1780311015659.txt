@@ -1,0 +1,186 @@
+Perbaiki dan redesign seluruh website “Lapangan Pedia” agar tampil lebih modern, premium, profesional, responsive, dan nyaman digunakan di mobile maupun desktop.
+
+Gunakan identitas warna dan logo baru sesuai gambar logo yang diberikan.
+
+========================
+IDENTITAS BRAND BARU
+========================
+
+Gunakan logo baru sebagai identitas utama website.
+
+PALET WARNA UTAMA:
+- Ungu: #6D28D9
+- Orange: #F97316
+- Kuning: #FBBF24
+- Biru: #2563EB
+- Navy: #0F172A
+- Abu muda: #F1F5F9
+
+KONSEP DESAIN:
+- Modern UI/UX
+- Clean design
+- Sporty dan profesional
+- Elegant gradient
+- Soft shadow
+- Rounded corner
+- Responsive semua device
+- Animasi halus
+- Tampilan lebih premium seperti aplikasi modern
+
+TIPOGRAFI:
+- Heading: Poppins Bold
+- Body: Inter Regular
+
+========================
+PERBAIKAN UI/UX
+========================
+
+Perbaiki seluruh:
+- Warna website
+- Tata letak
+- Font
+- Navbar
+- Sidebar
+- Dashboard
+- Button
+- Card
+- Form
+- Input
+- Modal
+- Footer
+- Tabel
+- Loading
+- Empty state
+- Error state
+- Alert
+- Notifikasi
+
+Gunakan:
+- Card modern
+- Gradient lembut
+- Hover animation
+- Smooth transition
+- Icon modern
+- Layout lebih rapi
+- Jarak antar komponen lebih konsisten
+- Responsive mobile first
+
+========================
+ROLE USER
+========================
+
+User dapat:
+1. Register akun
+2. Login & logout
+3. Melihat daftar lapangan
+4. Search lapangan
+5. Filter lapangan
+6. Booking lapangan
+7. Memilih tanggal & jam
+8. Upload bukti pembayaran
+9. Melihat status booking
+10. Membatalkan booking
+11. Riwayat booking
+12. Edit profile
+13. Ganti password
+14. Menyimpan favorit
+15. Memberi rating & ulasan
+16. Download invoice booking
+17. Melihat notifikasi
+18. Chat / hubungi admin
+
+Dashboard user harus:
+- Modern
+- Mudah dipahami
+- Ada statistik booking
+- Ada status booking berwarna
+- Ada card informasi
+- Mobile friendly
+
+========================
+ROLE ADMIN
+========================
+
+Admin dapat:
+1. Login admin
+2. Dashboard admin modern
+3. Melihat statistik website
+4. Melihat total user
+5. Melihat total booking
+6. Melihat pendapatan
+7. CRUD lapangan
+8. Upload gambar lapangan
+9. Mengatur harga lapangan
+10. Mengatur jadwal lapangan
+11. Mengelola booking
+12. Menerima booking
+13. Menolak booking
+14. Mengubah status booking
+15. Verifikasi pembayaran
+16. Kelola user
+17. Mengubah role user/admin
+18. Menghapus user
+19. Kelola ulasan
+20. Hapus spam
+21. Kelola banner promo
+22. Kirim notifikasi user
+23. Export data PDF/Excel
+24. Search & filter data
+25. Backup data
+
+Dashboard admin harus:
+- Elegan
+- Professional
+- Sidebar modern
+- Statistik card
+- Chart booking
+- Chart pendapatan
+- Data table modern
+- Dark navbar
+- Responsive
+
+========================
+FITUR TAMBAHAN
+========================
+
+Tambahkan:
+- Dark mode
+- Loading skeleton
+- Toast notification
+- Search realtime
+- Pagination
+- Filter status booking
+- Upload preview image
+- Image optimization
+- Lazy loading
+- SEO optimization
+- Faster loading
+- Smooth animation
+
+========================
+KEAMANAN
+========================
+
+Gunakan:
+- Password hash bcrypt
+- Protected route
+- Middleware role
+- Session aman
+- Validasi form frontend & backend
+- Sanitasi input
+- CSRF protection
+
+========================
+PENTING
+========================
+
+- Jangan hapus fitur lama
+- Jangan merusak struktur project
+- Pertahankan semua data lama
+- Perbaiki seluruh bug/error
+- Rapikan struktur coding
+- Gunakan clean code
+- Gunakan component reusable
+- Optimalkan performa website
+- Buat tampilannya setara aplikasi startup modern
+- Pastikan semua halaman konsisten dengan warna dan logo baru

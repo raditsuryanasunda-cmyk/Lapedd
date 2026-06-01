@@ -23,66 +23,98 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  
+  --color-purple: hsl(var(--purple));
+  --color-purple-foreground: hsl(var(--purple-foreground));
+  --color-orange: hsl(var(--orange));
+  --color-orange-foreground: hsl(var(--orange-foreground));
+  --color-yellow: hsl(var(--yellow));
+  --color-yellow-foreground: hsl(var(--yellow-foreground));
+  --color-blue: hsl(var(--blue));
+  --color-blue-foreground: hsl(var(--blue-foreground));
+  --color-navy: hsl(var(--navy));
+  --color-navy-foreground: hsl(var(--navy-foreground));
+
   --radius: 0.5rem;
-  
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
 }
 
 :root {
   --background: 0 0% 100%;
   --foreground: 222 47% 11%;
-  
+
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
-  
+
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-  
-  --primary: 221 68% 18%;
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 354 85% 45%;
-  --secondary-foreground: 210 40% 98%;
-  
+
+  --primary: 262 83% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 25 95% 53%;
+  --secondary-foreground: 0 0% 100%;
+
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
-  
+
   --accent: 210 40% 96.1%;
   --accent-foreground: 222 47% 11%;
-  
+
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
-  --ring: 221 68% 18%;
-  
+  --ring: 262 83% 50%;
+
+  --purple: 262 83% 50%;
+  --purple-foreground: 0 0% 100%;
+  --orange: 25 95% 53%;
+  --orange-foreground: 0 0% 100%;
+  --yellow: 45 93% 55%;
+  --yellow-foreground: 222 47% 11%;
+  --blue: 217 91% 60%;
+  --blue-foreground: 0 0% 100%;
+  --navy: 222 47% 11%;
+  --navy-foreground: 210 40% 98%;
+
   --radius: 0.5rem;
 }
 
 .dark {
   --background: 222 47% 11%;
   --foreground: 210 40% 98%;
-  
-  --card: 222 47% 11%;
+
+  --card: 222 47% 17%;
   --card-foreground: 210 40% 98%;
-  
+
   --popover: 222 47% 11%;
   --popover-foreground: 210 40% 98%;
-  
-  --primary: 210 40% 98%;
-  --primary-foreground: 222 47% 11%;
-  
-  --secondary: 354 85% 55%;
-  --secondary-foreground: 222 47% 11%;
-  
+
+  --primary: 262 83% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 25 95% 55%;
+  --secondary-foreground: 0 0% 100%;
+
   --muted: 217.2 32.6% 17.5%;
   --muted-foreground: 215 20.2% 65.1%;
-  
+
   --accent: 217.2 32.6% 17.5%;
   --accent-foreground: 210 40% 98%;
+
+  --purple: 262 83% 55%;
+  --purple-foreground: 0 0% 100%;
+  --orange: 25 95% 55%;
+  --orange-foreground: 0 0% 100%;
+  --yellow: 45 93% 55%;
+  --yellow-foreground: 222 47% 11%;
+  --blue: 217 91% 55%;
+  --blue-foreground: 0 0% 100%;
+  --navy: 210 40% 98%;
+  --navy-foreground: 222 47% 11%;
 }
 
 @layer base {
@@ -93,15 +125,39 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans font-bold tracking-tight;
+    @apply font-heading font-bold tracking-tight;
   }
 }
 
 @layer utilities {
-  .logo-text-blue {
-    color: hsl(221, 68%, 18%);
+  .gradient-purple-orange {
+    background: linear-gradient(135deg, #6D28D9 0%, #F97316 100%);
   }
-  .logo-text-red {
-    color: hsl(354, 85%, 45%);
+  .gradient-soft {
+    background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #6D28D9 0%, #F97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo-text-purple {
+    color: #6D28D9;
+  }
+  .logo-text-orange {
+    color: #F97316;
+  }
+  .logo-text-yellow {
+    color: #FBBF24;
+  }
+  .logo-text-blue {
+    color: #2563EB;
+  }
+  .card-shadow {
+    box-shadow: 0 4px 20px -4px rgba(109, 40, 217, 0.15), 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+  }
+  .card-shadow-hover {
+    box-shadow: 0 8px 30px -6px rgba(109, 40, 217, 0.2), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
   }
 }

@@ -80,30 +80,33 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 p-4">
-      <div className="w-full max-w-md">
-        {/* Logo Header */}
+    <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-navy p-4 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple/5 via-transparent to-orange/5"></div>
+      <div className="absolute top-20 left-20 w-64 h-64 bg-purple/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange/10 rounded-full blur-3xl"></div>
+
+      <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-10">
           <Link href="/" className="flex flex-col items-center mb-6 cursor-pointer group">
-            <div className="flex items-center gap-1">
-               <span className="font-heading font-extrabold text-5xl tracking-tighter logo-text-blue group-hover:scale-105 transition-transform">LaP</span>
-               <span className="font-heading font-extrabold text-5xl tracking-tighter logo-text-red group-hover:scale-105 transition-transform">e</span>
-               <span className="font-heading font-extrabold text-5xl tracking-tighter logo-text-blue group-hover:scale-105 transition-transform">d</span>
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple to-orange flex items-center justify-center shadow-lg mb-4">
+              <img src="/assets/logo-laped.png" alt="LaPed" className="w-12 h-12 object-contain" />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] logo-text-blue -mt-2 opacity-80 italic">
-              Zone ID
-            </span>
+            <div className="flex flex-col leading-none">
+              <div className="flex items-center">
+                <span className="font-heading font-extrabold text-3xl tracking-tight text-purple">LaPed</span>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-orange mt-1">Zone ID</span>
+            </div>
           </Link>
         </div>
 
-        <Card className="rounded-[2rem] border-none shadow-2xl overflow-hidden bg-white">
+        <Card className="rounded-3xl border-none shadow-2xl overflow-hidden bg-white dark:bg-navy/95">
           <CardContent className="p-8">
-            {/* Mode Toggle */}
-            <div className="flex rounded-xl bg-slate-100 p-1 mb-8">
+            <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 mb-8">
               <button
                 onClick={() => { setMode("login"); setStep("credential"); setOtp(["","","","","",""]); setError(""); setEmail(""); setPassword(""); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${
-                  mode === "login" ? "bg-white shadow-sm text-primary" : "text-muted-foreground"
+                  mode === "login" ? "bg-white dark:bg-slate-700 shadow-sm text-purple" : "text-muted-foreground"
                 }`}
               >
                 <LogIn className="w-4 h-4" /> Masuk
@@ -111,7 +114,7 @@ export default function Login() {
               <button
                 onClick={() => { setMode("register"); setStep("credential"); setOtp(["","","","","",""]); setError(""); setEmail(""); setPassword(""); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${
-                  mode === "register" ? "bg-white shadow-sm text-primary" : "text-muted-foreground"
+                  mode === "register" ? "bg-white dark:bg-slate-700 shadow-sm text-purple" : "text-muted-foreground"
                 }`}
               >
                 <UserPlus className="w-4 h-4" /> Daftar
@@ -119,7 +122,7 @@ export default function Login() {
               <button
                 onClick={() => { setMode("admin"); setStep("credential"); setOtp(["","","","","",""]); setError(""); setEmail(""); setPassword(""); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${
-                  mode === "admin" ? "bg-white shadow-sm text-primary" : "text-muted-foreground"
+                  mode === "admin" ? "bg-white dark:bg-slate-700 shadow-sm text-purple" : "text-muted-foreground"
                 }`}
               >
                 <ShieldCheck className="w-4 h-4" /> Admin
@@ -127,304 +130,160 @@ export default function Login() {
             </div>
 
             {error && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-xs font-bold text-center">
+              <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl text-red-600 text-xs font-bold text-center">
                 {error}
               </div>
             )}
 
             <AnimatePresence mode="wait">
-              {/* Login - Credential Step */}
               {mode === "login" && step === "credential" && (
-                <motion.div
-                  key="login-credential"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
-                >
+                <motion.div key="login-credential" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-black uppercase italic tracking-tighter text-primary">SELAMAT DATANG KEMBALI</h2>
-                    <p className="text-muted-foreground font-bold text-sm mt-1">Masuk dengan email atau WhatsApp</p>
+                    <h2 className="text-xl font-bold text-navy dark:text-white tracking-tight">Selamat Datang Kembali</h2>
+                    <p className="text-muted-foreground text-sm mt-1">Masuk dengan email atau WhatsApp</p>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Email</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Email</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <Input
-                        type="email"
-                        placeholder="nama@email.com"
-                        className="h-14 rounded-2xl pl-12 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                      />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple/60" />
+                      <Input type="email" placeholder="nama@email.com" className="h-14 rounded-xl pl-12 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={email} onChange={e => setEmail(e.target.value)} />
                     </div>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Atau Nomor WhatsApp</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Atau Nomor WhatsApp</label>
                     <div className="relative">
-                      <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 text-slate-400">
+                      <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 text-purple/60">
                         <MessageCircle className="w-5 h-5" />
                         <span className="text-sm font-bold">+62</span>
                       </div>
-                      <Input
-                        type="tel"
-                        placeholder="812-3456-7890"
-                        className="h-14 rounded-2xl pl-20 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={phone}
-                        onChange={e => setPhone(e.target.value.replace(/\D/g, ""))}
-                      />
+                      <Input type="tel" placeholder="812-3456-7890" className="h-14 rounded-xl pl-20 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, ""))} />
                     </div>
                   </div>
-
-                  <Button
-                    onClick={handleSendOTP}
-                    disabled={!email && phone.length < 10}
-                    className="w-full h-14 rounded-2xl bg-primary text-white font-black text-lg italic uppercase tracking-tighter shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
-                  >
-                    MASUK SEKARANG <ArrowRight className="w-5 h-5" />
+                  <Button onClick={handleSendOTP} disabled={!email && phone.length < 10} className="w-full h-14 rounded-xl bg-purple hover:bg-purple/90 text-white font-bold text-lg shadow-lg shadow-purple/25 flex items-center justify-center gap-2">
+                    Masuk Sekarang <ArrowRight className="w-5 h-5" />
                   </Button>
                 </motion.div>
               )}
 
-              {/* Register - Credential Step */}
               {mode === "register" && step === "credential" && (
-                <motion.div
-                  key="register-credential"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
-                >
+                <motion.div key="register-credential" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-black uppercase italic tracking-tighter text-primary">DAFTAR AKUN BARU</h2>
-                    <p className="text-muted-foreground font-bold text-sm mt-1">Buat akun dengan email atau WhatsApp</p>
+                    <h2 className="text-xl font-bold text-navy dark:text-white tracking-tight">Daftar Akun Baru</h2>
+                    <p className="text-muted-foreground text-sm mt-1">Buat akun dengan email atau WhatsApp</p>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Email</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Email</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <Input
-                        type="email"
-                        placeholder="nama@email.com"
-                        className="h-14 rounded-2xl pl-12 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                      />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple/60" />
+                      <Input type="email" placeholder="nama@email.com" className="h-14 rounded-xl pl-12 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={email} onChange={e => setEmail(e.target.value)} />
                     </div>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Atau Nomor WhatsApp</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Atau Nomor WhatsApp</label>
                     <div className="relative">
-                      <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 text-slate-400">
+                      <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 text-purple/60">
                         <MessageCircle className="w-5 h-5" />
                         <span className="text-sm font-bold">+62</span>
                       </div>
-                      <Input
-                        type="tel"
-                        placeholder="812-3456-7890"
-                        className="h-14 rounded-2xl pl-20 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={phone}
-                        onChange={e => setPhone(e.target.value.replace(/\D/g, ""))}
-                      />
+                      <Input type="tel" placeholder="812-3456-7890" className="h-14 rounded-xl pl-20 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, ""))} />
                     </div>
                   </div>
-
-                  <Button
-                    onClick={handleSendOTP}
-                    disabled={!email && phone.length < 10}
-                    className="w-full h-14 rounded-2xl bg-primary text-white font-black text-lg italic uppercase tracking-tighter shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
-                  >
-                    DAFTAR SEKARANG <ArrowRight className="w-5 h-5" />
+                  <Button onClick={handleSendOTP} disabled={!email && phone.length < 10} className="w-full h-14 rounded-xl bg-purple hover:bg-purple/90 text-white font-bold text-lg shadow-lg shadow-purple/25 flex items-center justify-center gap-2">
+                    Daftar Sekarang <ArrowRight className="w-5 h-5" />
                   </Button>
                 </motion.div>
               )}
 
-              {/* Admin Login */}
               {mode === "admin" && step === "credential" && (
-                <motion.div
-                  key="admin-credential"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
-                >
+                <motion.div key="admin-credential" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                   <div className="text-center mb-6">
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <ShieldCheck className="w-8 h-8 text-primary" />
+                    <div className="w-16 h-16 bg-purple/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <ShieldCheck className="w-8 h-8 text-purple" />
                     </div>
-                    <h2 className="text-xl font-black uppercase italic tracking-tighter text-primary">LOGIN ADMIN</h2>
-                    <p className="text-muted-foreground font-bold text-sm mt-1">Akses khusus administrator</p>
+                    <h2 className="text-xl font-bold text-navy dark:text-white tracking-tight">Login Admin</h2>
+                    <p className="text-muted-foreground text-sm mt-1">Akses khusus administrator</p>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Email Admin</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Email Admin</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <Input
-                        type="email"
-                        placeholder="admin@laped.co.id"
-                        className="h-14 rounded-2xl pl-12 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                      />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple/60" />
+                      <Input type="email" placeholder="admin@laped.co.id" className="h-14 rounded-xl pl-12 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={email} onChange={e => setEmail(e.target.value)} />
                     </div>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Kata Sandi</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Kata Sandi</label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        className="h-14 rounded-2xl pl-12 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={password}
-                        onChange={e => setPassword(e.target.value)}
-                      />
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple/60" />
+                      <Input type="password" placeholder="••••••••" className="h-14 rounded-xl pl-12 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={password} onChange={e => setPassword(e.target.value)} />
                     </div>
                   </div>
-
-                  <Button
-                    onClick={handleAdminLogin}
-                    disabled={!email || !password}
-                    className="w-full h-14 rounded-2xl bg-primary text-white font-black text-lg italic uppercase tracking-tighter shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
-                  >
-                    MASUK ADMIN <ArrowRight className="w-5 h-5" />
+                  <Button onClick={handleAdminLogin} disabled={!email || !password} className="w-full h-14 rounded-xl bg-purple hover:bg-purple/90 text-white font-bold text-lg shadow-lg shadow-purple/25 flex items-center justify-center gap-2">
+                    Masuk Admin <ArrowRight className="w-5 h-5" />
                   </Button>
-
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                  <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                     <p className="text-[10px] font-bold text-muted-foreground text-center uppercase">Demo: admin@laped.co.id / admin1233</p>
                   </div>
                 </motion.div>
               )}
 
-              {/* OTP Step (shared for login and register) */}
               {step === "otp" && (
-                <motion.div
-                  key="otp"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
-                >
+                <motion.div key="otp" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                   <div className="text-center mb-6">
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <MessageCircle className="w-8 h-8 text-primary" />
+                    <div className="w-16 h-16 bg-purple/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <MessageCircle className="w-8 h-8 text-purple" />
                     </div>
-                    <h2 className="text-xl font-black uppercase italic tracking-tighter text-primary">VERIFIKASI OTP</h2>
-                    <p className="text-muted-foreground font-bold text-sm mt-1">
-                      {email ? `Kode 6 digit dikirim ke email ${email}` : `Kode 6 digit dikirim ke WhatsApp +62${phone}`}
-                    </p>
+                    <h2 className="text-xl font-bold text-navy dark:text-white tracking-tight">Verifikasi OTP</h2>
+                    <p className="text-muted-foreground text-sm mt-1">{email ? `Kode 6 digit dikirim ke ${email}` : `Kode 6 digit dikirim ke +62${phone}`}</p>
                   </div>
-
                   <div className="flex gap-2 justify-center">
                     {otp.map((digit, i) => (
-                      <Input
-                        key={i}
-                        id={`otp-${i}`}
-                        type="text"
-                        inputMode="numeric"
-                        maxLength={1}
-                        value={digit}
-                        onChange={e => handleOtpChange(i, e.target.value)}
-                        onKeyDown={e => handleOtpKeyDown(i, e)}
-                        className="w-12 h-14 text-center text-xl font-black rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-primary"
-                      />
+                      <Input key={i} id={`otp-${i}`} type="text" inputMode="numeric" maxLength={1} value={digit} onChange={e => handleOtpChange(i, e.target.value)} onKeyDown={e => handleOtpKeyDown(i, e)} className="w-12 h-14 text-center text-xl font-bold rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 focus:border-purple dark:focus:border-purple" />
                     ))}
                   </div>
-
                   <div className="flex items-center justify-between text-sm">
-                    <button
-                      onClick={() => setStep("credential")}
-                      className="text-primary font-bold text-xs hover:underline"
-                    >
-                      Ubah {email ? "Email" : "Nomor"}
-                    </button>
+                    <button onClick={() => setStep("credential")} className="text-purple font-bold text-xs hover:underline">Ubah {email ? "Email" : "Nomor"}</button>
                     {countdown > 0 ? (
-                      <span className="text-muted-foreground text-xs font-bold flex items-center gap-1">
-                        <Timer className="w-3 h-3" /> Kirim ulang dalam {countdown}s
-                      </span>
+                      <span className="text-muted-foreground text-xs font-bold flex items-center gap-1"><Timer className="w-3 h-3" /> Kirim ulang {countdown}s</span>
                     ) : (
-                      <button onClick={handleSendOTP} className="text-primary font-bold text-xs hover:underline">
-                        Kirim Ulang
-                      </button>
+                      <button onClick={handleSendOTP} className="text-purple font-bold text-xs hover:underline">Kirim Ulang</button>
                     )}
                   </div>
-
-                  <Button
-                    onClick={handleVerifyOTP}
-                    disabled={otp.join("").length !== 6}
-                    className="w-full h-14 rounded-2xl bg-primary text-white font-black text-lg italic uppercase tracking-tighter shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
-                  >
-                    VERIFIKASI <Check className="w-5 h-5" />
+                  <Button onClick={handleVerifyOTP} disabled={otp.join("").length !== 6} className="w-full h-14 rounded-xl bg-purple hover:bg-purple/90 text-white font-bold text-lg shadow-lg shadow-purple/25 flex items-center justify-center gap-2">
+                    Verifikasi <Check className="w-5 h-5" />
                   </Button>
                 </motion.div>
               )}
 
-              {/* Register Details Step */}
               {step === "details" && (
-                <motion.div
-                  key="details"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
-                >
+                <motion.div key="details" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-black uppercase italic tracking-tighter text-primary">LENGKAPI PROFIL</h2>
-                    <p className="text-muted-foreground font-bold text-sm mt-1">Isi data untuk menyelesaikan pendaftaran</p>
+                    <h2 className="text-xl font-bold text-navy dark:text-white tracking-tight">Lengkapi Profil</h2>
+                    <p className="text-muted-foreground text-sm mt-1">Isi data untuk menyelesaikan pendaftaran</p>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Nama Lengkap</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Nama Lengkap</label>
                     <div className="relative">
-                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <Input
-                        placeholder="Radit Suryana"
-                        className="h-14 rounded-2xl pl-12 font-bold border-slate-100 bg-slate-50 focus:bg-white transition-all"
-                        value={userName}
-                        onChange={e => setUserName(e.target.value)}
-                      />
+                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple/60" />
+                      <Input placeholder="Radit Suryana" className="h-14 rounded-xl pl-12 font-medium border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-700 transition-all" value={userName} onChange={e => setUserName(e.target.value)} />
                     </div>
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-2">Jenis Kelamin</label>
+                    <label className="text-xs font-bold text-muted-foreground ml-1">Jenis Kelamin</label>
                     <div className="flex gap-3">
-                      <button
-                        onClick={() => setGender("male")}
-                        className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 font-bold transition-all ${
-                          gender === "male" ? "border-primary bg-primary/5 text-primary" : "border-slate-200 text-slate-400"
-                        }`}
-                      >
+                      <button onClick={() => setGender("male")} className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 font-bold transition-all ${gender === "male" ? "border-purple bg-purple/5 text-purple" : "border-slate-200 dark:border-slate-700 text-slate-400"}`}>
                         <MarsStroke className="w-5 h-5" /> Laki-laki
                       </button>
-                      <button
-                        onClick={() => setGender("female")}
-                        className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 font-bold transition-all ${
-                          gender === "female" ? "border-primary bg-primary/5 text-primary" : "border-slate-200 text-slate-400"
-                        }`}
-                      >
+                      <button onClick={() => setGender("female")} className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 font-bold transition-all ${gender === "female" ? "border-purple bg-purple/5 text-purple" : "border-slate-200 dark:border-slate-700 text-slate-400"}`}>
                         <Venus className="w-5 h-5" /> Perempuan
                       </button>
                     </div>
                   </div>
-
-                  <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
-                    <p className="text-xs font-bold text-primary text-center">Role: User</p>
+                  <div className="p-4 bg-purple/5 rounded-xl border border-purple/10">
+                    <p className="text-xs font-bold text-purple text-center">Role: User</p>
                     <p className="text-[10px] text-muted-foreground text-center mt-1">Akun ini akan memiliki akses sebagai pengguna biasa</p>
                   </div>
-
-                  <Button
-                    onClick={handleCompleteRegister}
-                    disabled={!userName || !gender}
-                    className="w-full h-14 rounded-2xl bg-primary text-white font-black text-lg italic uppercase tracking-tighter shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
-                  >
-                    SELESAIKAN <ArrowRight className="w-5 h-5" />
+                  <Button onClick={handleCompleteRegister} disabled={!userName || !gender} className="w-full h-14 rounded-xl bg-purple hover:bg-purple/90 text-white font-bold text-lg shadow-lg shadow-purple/25 flex items-center justify-center gap-2">
+                    Selesaikan <ArrowRight className="w-5 h-5" />
                   </Button>
                 </motion.div>
               )}
@@ -433,8 +292,8 @@ export default function Login() {
         </Card>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-slate-400">
-           <ShieldCheck className="w-4 h-4" />
-           <span className="text-[10px] font-black uppercase tracking-widest">VERIFIKASI TERENKRIPSI</span>
+          <ShieldCheck className="w-4 h-4" />
+          <span className="text-[10px] font-bold uppercase tracking-widest">Verifikasi Terenkripsi</span>
         </div>
       </div>
     </div>
