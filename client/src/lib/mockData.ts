@@ -33,9 +33,11 @@ export interface User {
   name: string;
   email: string;
   phone: string;
+  gender: "male" | "female";
   role: "user" | "admin";
   points: number;
   bookings: Booking[];
+  favorites: string[];
 }
 
 // Mock Data
@@ -140,15 +142,16 @@ export const MOCK_VENUES: Venue[] = [
 export const MOCK_USER: User = {
   id: "u1",
   name: "Radit Suryana",
-  email: "radit@example.com",
+  email: "admin@laped.co.id",
   phone: "+6281234567890",
+  gender: "male",
   role: "admin",
   points: 1250,
   bookings: [
     {
       id: "b1",
       venueId: "v1",
-      date: new Date(Date.now() - 86400000 * 2), // 2 days ago
+      date: new Date(Date.now() - 86400000 * 2),
       time: "19:00",
       duration: 2,
       totalPrice: 300000,
@@ -157,13 +160,19 @@ export const MOCK_USER: User = {
     {
       id: "b2",
       venueId: "v2",
-      date: new Date(Date.now() + 86400000), // tomorrow
+      date: new Date(Date.now() + 86400000),
       time: "20:00",
       duration: 1,
       totalPrice: 80000,
       status: "confirmed"
     }
-  ]
+  ],
+  favorites: ["v1", "v3"]
+};
+
+export const ADMIN_CREDENTIALS = {
+  email: "admin@laped.co.id",
+  password: "admin1233"
 };
 
 export const CATEGORIES = [

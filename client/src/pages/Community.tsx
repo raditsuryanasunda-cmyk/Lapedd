@@ -1,11 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Users, MessageSquare, Trophy, Calendar, Search, Plus, MessageCircle, Share2, Zap } from "lucide-react";
+import { Users, MessageSquare, Trophy, Calendar, Search, Plus, MessageCircle, Share2, Zap, Heart } from "lucide-react";
 
 export default function Community() {
   const groups = [
@@ -16,7 +16,7 @@ export default function Community() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <div className="bg-primary pb-20 pt-10">
         <Navbar />
       </div>
@@ -27,7 +27,7 @@ export default function Community() {
             <h1 className="text-5xl font-black italic uppercase tracking-tighter text-white mb-2">Komunitas</h1>
             <p className="text-secondary font-bold text-xl uppercase italic">Cari teman main dan bangun tim kamu!</p>
           </div>
-          
+
           <Dialog>
             <DialogTrigger asChild>
               <Button className="bg-secondary hover:bg-secondary/90 text-white font-black italic uppercase h-14 px-8 rounded-xl shadow-xl flex gap-3">
@@ -35,7 +35,7 @@ export default function Community() {
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-3xl p-8">
-              <DialogHeader><DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">Form Komunitas Baru</DialogTitle></DialogHeader>
+              <DialogHeader><DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-primary">Form Komunitas Baru</DialogTitle></DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
                    <label className="text-xs font-bold uppercase text-slate-400">Nama Komunitas</label>
@@ -57,8 +57,8 @@ export default function Community() {
               <h3 className="text-2xl font-black italic uppercase tracking-tighter mb-8 text-primary border-b pb-4">Diskusi & Mabar</h3>
               <div className="space-y-6">
                 {[
-                  { user: "Ahmad Fauzi", group: "Cikarang Futsal Lovers", time: "10m ago", text: "Kurang 2 orang lagi buat mabar jam 7 malam ini di LaPed Arena! Join gas?", comments: 24 },
-                  { user: "Siska Putri", group: "Badminton Bekasi", time: "1h ago", text: "Ada yang tau lapangan badminton yang kosong sabtu pagi daerah Tambun?", comments: 5 }
+                  { user: "Ahmad Fauzi", group: "Cikarang Futsal Lovers", time: "10m ago", text: "Kurang 2 orang lagi buat mabar jam 7 malam ini di LaPed Arena! Join gas?", comments: 24, likes: 15 },
+                  { user: "Siska Putri", group: "Badminton Bekasi", time: "1h ago", text: "Ada yang tau lapangan badminton yang kosong sabtu pagi daerah Tambun?", comments: 5, likes: 8 }
                 ].map((post, i) => (
                   <div key={i} className="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-primary/20 transition-all cursor-pointer">
                     <div className="flex items-center gap-3 mb-4">
@@ -71,6 +71,7 @@ export default function Community() {
                     <p className="text-lg font-bold text-slate-700 leading-tight mb-4 italic">"{post.text}"</p>
                     <div className="flex gap-4 text-[10px] font-black uppercase text-primary">
                        <span className="flex items-center gap-1"><MessageCircle className="w-4 h-4" /> {post.comments} DISKUSI</span>
+                       <span className="flex items-center gap-1"><Heart className="w-4 h-4 text-secondary" /> {post.likes} SUKA</span>
                        <span className="flex items-center gap-1"><Zap className="w-4 h-4 text-secondary" /> IKUT MABAR</span>
                     </div>
                   </div>

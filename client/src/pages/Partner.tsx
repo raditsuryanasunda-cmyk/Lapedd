@@ -15,7 +15,7 @@ export default function Partner() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <div className="bg-primary pb-32 pt-16">
         <Navbar />
       </div>
@@ -28,7 +28,7 @@ export default function Partner() {
             <span className="text-secondary">OLAHRAGA LOKAL</span>
           </h1>
           <p className="text-lg text-white/70 mb-12 max-w-2xl mx-auto font-medium italic">
-            Sistem manajemen venue tercanggih untuk pemilik GOR di Cikarang & Bekasi. 
+            Sistem manajemen venue tercanggih untuk pemilik GOR di Cikarang & Bekasi.
             Digitalisasi jadwal, tingkatkan okupansi, dan maksimalkan cuan.
           </p>
           <Button size="lg" className="h-16 px-12 text-xl font-black italic uppercase tracking-tighter bg-secondary hover:bg-secondary/90 shadow-2xl rounded-xl">DAFTAR MITRA SEKARANG</Button>
@@ -51,7 +51,7 @@ export default function Partner() {
               </DialogTrigger>
               <DialogContent className="rounded-3xl p-8">
                  <DialogHeader>
-                    <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter flex items-center gap-3">
+                    <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter flex items-center gap-3 text-primary">
                        <div className={`p-2 rounded-lg ${f.color}`}><f.icon className="w-6 h-6" /></div>
                        {f.title}
                     </DialogTitle>
@@ -102,7 +102,7 @@ export default function Partner() {
                  <div className="space-y-4">
                     <div className="h-4 bg-white/10 rounded w-1/3"></div>
                     <div className="h-32 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center">
-                       <p className="text-4xl font-black italic text-primary">+45%</p>
+                       <p className="text-4xl font-black italic text-secondary">+45%</p>
                     </div>
                     <p className="text-[10px] text-center font-bold text-white uppercase">PENINGKATAN OKUPANSI BULAN INI</p>
                  </div>

@@ -20,7 +20,8 @@ export default function Profile() {
   const [userData, setUserData] = useState({
     name: MOCK_USER.name,
     email: MOCK_USER.email,
-    phone: "0812-3456-7890",
+    phone: MOCK_USER.phone,
+    gender: MOCK_USER.gender,
     city: "Cikarang"
   });
 
@@ -46,6 +47,13 @@ export default function Profile() {
                 <h2 className="font-bold text-2xl uppercase italic tracking-tighter text-primary">{userData.name}</h2>
                 <p className="text-muted-foreground font-medium text-sm mb-6">{userData.email}</p>
                 
+                <div className="flex items-center gap-2 mb-4">
+                  {MOCK_USER.role === "admin" && (
+                    <Badge className="bg-primary text-white font-black text-[10px] uppercase">ADMIN</Badge>
+                  )}
+                  <Badge className="bg-slate-200 text-slate-600 font-black text-[10px] uppercase">{userData.gender === "male" ? "LAKI-LAKI" : "PEREMPUAN"}</Badge>
+                </div>
+
                 <div className="grid grid-cols-2 gap-2 mb-6">
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
                      <p className="text-[10px] font-bold text-slate-400 uppercase">POIN</p>
@@ -103,6 +111,21 @@ export default function Profile() {
                        <div className="space-y-2">
                           <Label className="text-xs font-bold text-slate-400 uppercase">Nomor Telepon</Label>
                           {isEditing ? <Input value={userData.phone} onChange={e => setUserData({...userData, phone: e.target.value})} className="h-12 rounded-xl font-bold" /> : <p className="font-bold text-lg p-4 bg-slate-50 rounded-xl">{userData.phone}</p>}
+                       </div>
+                       <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-400 uppercase">Jenis Kelamin</Label>
+                          {isEditing ? (
+                            <select
+                              value={userData.gender}
+                              onChange={e => setUserData({...userData, gender: e.target.value as "male" | "female"})}
+                              className="h-12 rounded-xl font-bold border border-slate-100 bg-slate-50 px-4 w-full"
+                            >
+                              <option value="male">Laki-laki</option>
+                              <option value="female">Perempuan</option>
+                            </select>
+                          ) : (
+                            <p className="font-bold text-lg p-4 bg-slate-50 rounded-xl">{userData.gender === "male" ? "Laki-laki" : "Perempuan"}</p>
+                          )}
                        </div>
                     </div>
                   </TabsContent>
