@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Search, User, Bell, Settings, LogOut, Info, Ticket } from "lucide-react";
+import { Menu, X, Search, User, Bell, Settings, LogOut, Info, Ticket, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { MOCK_USER } from "@/lib/mockData";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [location, setLocation] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
   const [notifications, setNotifications] = useState([
     { id: 1, text: "Booking Anda di Jababeka dikonfirmasi!", time: "2m ago", read: false, type: "ticket" },
     { id: 2, text: "Promo mabar weekend ini!", time: "1h ago", read: false, type: "info" },
@@ -22,16 +20,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
-    
-    // Splash screen timer
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 3000);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      clearTimeout(timer);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
@@ -40,6 +29,11 @@ export default function Navbar() {
     { name: "Komunitas", href: "/community" },
     { name: "Mitra", href: "/partner" },
   ];
+
+  // Add admin link if user is admin
+  const allNavLinks = MOCK_USER.role === "admin"
+    ? [...navLinks, { name: "Dashboard", href: "/admin" }]
+    : navLinks;
 
   const handleLogout = () => {
     setLocation("/login");
@@ -51,155 +45,8 @@ export default function Navbar() {
     }
   };
 
-  const LogoIcon = ({ className = "w-full h-full" }: { className?: string }) => (
-    <svg viewBox="0 0 100 100" className={className}>
-      <defs>
-        <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" style={{ stopColor: '#FFD700', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#FFA500', stopOpacity: 1 }} />
-        </linearGradient>
-        <linearGradient id="grad-blue" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#007BFF', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#0056b3', stopOpacity: 1 }} />
-        </linearGradient>
-        <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#800080', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#4B0082', stopOpacity: 1 }} />
-        </linearGradient>
-        <linearGradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" style={{ stopColor: '#FF4500', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#FF8C00', stopOpacity: 1 }} />
-        </linearGradient>
-      </defs>
-      
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, rotate: -180 }}
-        animate={{ pathLength: 1, opacity: 1, rotate: -45 }}
-        transition={{ duration: 1.5, ease: "easeInOut" }}
-        d="M50,45 C35,45 25,35 25,20 C25,35 35,50 50,50 L50,45 Z" 
-        fill="url(#grad-yellow)" 
-        style={{ originX: "50px", originY: "50px" }}
-      />
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, scale: 0 }}
-        animate={{ pathLength: 1, opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.1 }}
-        d="M50,50 C30,50 15,35 15,15 C40,15 50,30 50,50 Z" 
-        fill="url(#grad-yellow)" 
-      />
-      
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, x: 20 }}
-        animate={{ pathLength: 1, opacity: 1, x: 0 }}
-        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.2 }}
-        d="M50,50 C70,50 85,35 85,15 C85,40 70,50 50,50 Z" 
-        fill="url(#grad-blue)" 
-      />
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, y: -20 }}
-        animate={{ pathLength: 1, opacity: 1, y: 0 }}
-        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.3 }}
-        d="M50,50 C50,30 65,15 85,15 C65,40 50,50 50,50 Z" 
-        fill="url(#grad-blue)" 
-      />
-
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, scale: 1.2 }}
-        animate={{ pathLength: 1, opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.4 }}
-        d="M50,50 C50,70 65,85 85,85 C60,85 50,70 50,50 Z" 
-        fill="url(#grad-purple)" 
-      />
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0, rotate: 180 }}
-        animate={{ pathLength: 1, opacity: 1, rotate: -45 }}
-        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
-        d="M50,50 C35,50 25,65 25,85 C25,70 40,50 50,50 Z" 
-        fill="url(#grad-purple)" 
-        style={{ originX: "50px", originY: "50px" }}
-      />
-      
-      <motion.circle 
-        initial={{ scale: 0, y: -50 }}
-        animate={{ scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 200, delay: 1 }}
-        cx="50" cy="25" r="5" fill="#FF4500" 
-      />
-      <motion.circle 
-        initial={{ scale: 0, y: 50 }}
-        animate={{ scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 200, delay: 1.1 }}
-        cx="50" cy="75" r="5" fill="#4B0082" 
-      />
-      
-      <motion.path 
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.8 }}
-        transition={{ duration: 2, ease: "easeInOut", delay: 0.6 }}
-        d="M50,30 C65,30 75,40 75,55 C75,70 60,80 45,80 C30,80 20,65 20,50 C20,35 35,25 50,25" 
-        fill="none" stroke="url(#grad-orange)" strokeWidth="4" strokeLinecap="round" 
-      />
-    </svg>
-  );
-
   return (
     <>
-      <AnimatePresence>
-        {showSplash && (
-          <motion.div 
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
-            transition={{ duration: 1, ease: "easeInOut" }}
-            className="fixed inset-0 z-[100] bg-primary flex flex-col items-center justify-center overflow-hidden"
-          >
-            <div className="flex flex-col items-center">
-              <motion.div 
-                initial={{ scale: 0.5, rotate: -360, opacity: 0 }}
-                animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                transition={{ duration: 1.5, ease: "backOut" }}
-                className="w-40 h-40 mb-6"
-              >
-                <LogoIcon />
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2, duration: 1, ease: "easeOut" }}
-                className="text-center"
-              >
-                <div className="flex items-center justify-center gap-2">
-                   <h1 className="text-5xl font-black italic tracking-tighter text-white flex gap-1">
-                    <span className="text-white">LaP</span>
-                    <span className="text-secondary">e</span>
-                    <span className="text-white">d</span>
-                  </h1>
-                </div>
-                <motion.p 
-                  initial={{ opacity: 0, letterSpacing: "0.1em" }}
-                  animate={{ opacity: 0.5, letterSpacing: "0.3em" }}
-                  transition={{ delay: 1.8, duration: 1.5 }}
-                  className="text-white text-[10px] uppercase font-bold mt-2"
-                >
-                  Zone ID • Bekasi & Cikarang
-                </motion.p>
-              </motion.div>
-            </div>
-            
-            {/* Ambient Background Glow */}
-            <motion.div 
-              animate={{ 
-                scale: [1, 1.3, 1],
-                opacity: [0.1, 0.25, 0.1],
-                rotate: [0, 90, 0]
-              }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[800px] h-[800px] bg-secondary/20 rounded-full blur-[150px] pointer-events-none"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled || location !== "/"
@@ -209,9 +56,6 @@ export default function Navbar() {
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-            <div className="w-10 h-10 shrink-0">
-              <LogoIcon />
-            </div>
             <div className="flex flex-col items-start leading-none">
               <div className="flex items-center gap-0.5">
                  <span className="font-heading font-extrabold text-2xl tracking-tighter logo-text-blue">LaP</span>
@@ -226,9 +70,9 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
+            {allNavLinks.map((link) => (
+              <Link
+                key={link.name}
                 href={link.href}
                 className={`text-sm font-bold tracking-tight hover:text-secondary transition-colors cursor-pointer ${
                   location === link.href
@@ -239,6 +83,7 @@ export default function Navbar() {
                 }`}
               >
                 {link.name}
+                {link.name === "Dashboard" && <Shield className="w-3 h-3 ml-1 inline" />}
               </Link>
             ))}
           </div>
@@ -297,7 +142,12 @@ export default function Navbar() {
               </PopoverTrigger>
               <PopoverContent className="w-56 p-2" align="end">
                 <div className="p-3 border-b mb-2 bg-slate-50 rounded-lg">
-                  <p className="font-bold text-sm">{MOCK_USER.name}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-bold text-sm">{MOCK_USER.name}</p>
+                    {MOCK_USER.role === "admin" && (
+                      <span className="text-[9px] font-black uppercase bg-primary text-white px-1.5 py-0.5 rounded">ADMIN</span>
+                    )}
+                  </div>
                   <p className="text-xs text-muted-foreground">{MOCK_USER.points} Poin Lapangan</p>
                 </div>
                 <Link href="/profile">
@@ -344,13 +194,14 @@ export default function Navbar() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 p-6">
-                  {navLinks.map((link) => (
-                    <Link 
-                      key={link.name} 
+                  {allNavLinks.map((link) => (
+                    <Link
+                      key={link.name}
                       href={link.href}
                       className="text-lg font-bold text-slate-700 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
                     >
                       {link.name}
+                      {link.name === "Dashboard" && <Shield className="w-4 h-4 ml-2 inline text-primary" />}
                     </Link>
                   ))}
                   <div className="h-px bg-slate-100 my-4"></div>

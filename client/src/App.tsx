@@ -11,6 +11,7 @@ import Profile from "@/pages/Profile";
 import Community from "@/pages/Community";
 import Partner from "@/pages/Partner";
 import Login from "@/pages/Login";
+import Admin from "@/pages/Admin";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/community" component={Community} />
       <Route path="/partner" component={Partner} />
       <Route path="/login" component={Login} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

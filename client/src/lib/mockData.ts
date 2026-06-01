@@ -32,6 +32,8 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  phone: string;
+  role: "user" | "admin";
   points: number;
   bookings: Booking[];
 }
@@ -139,6 +141,8 @@ export const MOCK_USER: User = {
   id: "u1",
   name: "Radit Suryana",
   email: "radit@example.com",
+  phone: "+6281234567890",
+  role: "admin",
   points: 1250,
   bookings: [
     {
